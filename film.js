@@ -202,6 +202,43 @@ function actor(x,y,scale,crimson,dir,step,walk,hi){
   q(-12,17,2,1,shade);q(-13,18,4,1,gold);q(-12,21,1,1,white)
  }
  for(const p of [[-4,6],[-3,5],[4,7],[6,8],[-10,10]])q(...p,2,1,ray);
+ if(time>=59){
+  const p=time-59;
+  if(C){
+   // Two-colour fool's cap, gold bells and a contrasting rim.
+   const violet='#9d53f6',green='#4eee99';
+   const bend=round(sin(step)*walk+sin(p*6)*.7);
+   poly('#572194',-14,7,-16,-3,-20,0,-16,-8,-10,-9,-2,-6,1,5);
+   poly(violet,-14,4,-15,-5,-20,0,-16,-8,-11,-8,-5,-5,-1,4);
+   poly('#198361',-3,5,2,-8,9,-12,16,-11,20,-2,13,-6,10,5);
+   poly(green,-2,4,3,-8,9,-11,16,-10,19,-3,13,-8,8,4);
+   for(const [a,b] of [[-20,bend],[19,-3-bend]]){
+    q(a-1,b,3,3,'#fa932f');q(a-1,b,2,2,gold);q(a-1,b,1,1,white)
+   }
+   q(-13,3,25,4,edge);q(-12,4,23,2,gold);
+   for(let i=-10;i<=10;i+=4)q(i,4,2,2,violet)
+   if(p>8.25&&p<11.4){q(-9,15,2,4,'#66dfff');q(-9,16,1,1,white)}
+  }else if(p>=7.5){
+   for(let i=-4;i<=4;i++){
+    const a=i*3,b=round(-4-5*Math.abs(sin(i*3.9+1)));
+    poly(shade,a-4,8,a*1.6,b,a+4,7);poly(mid,a-2,7,a*1.6,b+2,a+2,7);
+    line(a,5,round(a*1.45),b+4,base)
+   }
+   for(const d of [-1,1]){
+    poly(shade,11*d,9,20*d,4,12*d,14,19*d,13,11*d,20);
+    poly(mid,11*d,10,17*d,7,11*d,14)
+   }
+   for(const a of [-4,7]){
+    q(a-2,16,5,6,skin);
+    if(p<8.27){line(a-2,17,a+2,21,edge);line(a-2,21,a+2,17,edge)}
+    else if(p<9.72)q(a-1,19,2,2,edge);
+    else{line(a-2,17+(a>0?2:0),a+2,17+(a>0?0:2),edge);q(a-1,19,3,2,'#b62c4e')}
+   }
+   q(-1,22,6,2,skin);q(0,22,4,p>9.72?2:1,edge)
+  }else if(p>5.95){
+   for(const a of [-4,7]){q(a-1,18,3,3,gold);q(a,17,1,5,white);q(a-2,19,5,1,white)}
+  }
+ }
  // Silhouette and fill are rendered on the same grid without fractional seams.
  ctx.save();ctx.translate(round(x),round(y));ctx.scale(dir*u,u);
  for(const [k] of grid){
@@ -403,9 +440,91 @@ function memory(second){
  text(second?'Dos contra el lag':'El cumple de Kit Kat',0,134,25,ink,null,247);
  ctx.restore()
 }
+function candy(x,y,s){
+ ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.rotate(-.13);
+ box(-39,-16,78,32,ink);box(-37,-14,74,28,'#df1035');
+ for(const d of [-1,1]){
+  box(d*32,-14,2,28,'#a70e2c');box(d*35,-12,1,24,'#ff8276')
+ }
+ box(-29,-13,58,2,'#ff655b');
+ ctx.fillStyle=white;ctx.beginPath();ctx.ellipse(0,0,27,12,0,0,tau);ctx.fill();
+ text('KitKat',0,0,20,'#b8142f',null);
+ for(let d of [-1,1]){
+  box(d*10-7,-25,14,10,gold);box(d*10-3,-22,6,4,'#a51d38')
+ }
+ box(-4,-21,8,8,'#ffab28');box(-3,-20,5,5,gold);ctx.restore()
+}
+function bolt(x,y,x2,y2,t){
+ let px=x,py=y;
+ for(let i=1;i<=9;i++){
+  const a=x+(x2-x)*i/9+sin(i*12.1+t*28)*9,b=y+(y2-y)*i/9+cos(i*7+t*31)*7;
+  ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(a,b);
+  ctx.strokeStyle='#34cdff';ctx.lineWidth=6;ctx.stroke();ctx.strokeStyle=white;ctx.lineWidth=2;ctx.stroke();px=a;py=b
+ }
+}
+function prank(t){
+ box(0,0,W,H,'#08041e');
+ if(t<2)return;
+ if(t>=13.5){
+  night();pet(180,137+5*sin(5*t),76);
+  tag(22,211,316,243,gold);
+  text('RESULTADO DE LA BROMA',180,248,23,gold);
+  text('Amistad   +100',180,303,31,mint);
+  if(t>=14)text('Confianza   −999',180,349,30,pink);
+  if(t>=14.45){text('Estado de Crimson',180,395,20,white);text('¡EN PELIGRO!',180,426,31,gold)}
+  if(t>=15.35)text('FIN  (ahora sí)',180,517,24,blue);
+  flash(ease((t-16.35)/.65),'#08041e');return
+ }
+ const run=cap((t-11.17)/2.19),escape=cap((t-11.45)/1.87);
+ const shock=t>=7.5&&t<8.24;
+ const k=86+21*ease((t-6.7)/.78)+escape*332-106*sin(escape*PI)+(shock?sin(t*91)*4:0);
+ const c=422-163*ease((t-2)/.56)+run*243-15*sin(run*PI);
+ const floor=561;
+ ctx.drawImage(images.street,-268-407*run,0,1138,640);box(0,0,W,H,'#1d063748');band(0,300);
+ actor(k,floor-(shock?32+7*sin(t*51):0),4,false,1,t*21,escape>0?1:0,t>6.95&&t<7.5?.55:0);
+ actor(c,floor-28*sin(PI*cap((t-10.4)/.54)),4,true,t>11.1?1:-1,t*23,t<2.57||run>0?1:0,t>=4.32&&t<7.5?.52:0);
+ if(t<4.32)dialogue('Crimson',['Eu, Kat, me olvidé','de darte algo.'],true);
+ else if(t<6.32){
+  dialogue('Crimson',['Un KitKat para Kit Kat',''],true);
+  pixels([' pp pp ','ppppppp','ppppppp',' ppppp ','  ppp  ','   p   '],{p:'#bb87ff'},180,193,3)
+ }else if(t<7.5)dialogue('Kat',['Awww',''],false);
+ if(t>=4.32&&t<7.53){
+  const a=ease((t-4.32)/.44);
+  candy(310-a*128,524-a*20,a*(1+.22*sin(PI*a)));
+  if(t<6.35)for(let i=0;i<6;i++)twinkle(182+52*cos(i*1.047),504+36*sin(i*1.047),3+sin(t*9+i)*2,gold)
+ }
+ if(t>7.53&&t<8.1){
+  const f=(t-7.53)*1.8;ctx.save();ctx.translate(179+215*f,504-137*sin(f*PI)+100*f);ctx.rotate(f*9);candy(0,0,1);ctx.restore()
+ }
+ if(shock){
+  light(k,451,175,'#80ecff',.55);
+  for(let j=0;j<5;j++){const a=j*tau/5+t;bolt(k+60*cos(a),450+106*sin(a),k+109*cos(a+.68),450+140*sin(a+.68),t)}
+  text('¡BZZZZT!',182,171+sin(t*45)*4,55,gold)
+ }
+ if(t>8.21&&t<9.76){
+  const f=(t-8.21)/1.55;
+  for(let i=0;i<2;i++)fade((1-f)*.83,()=>{
+   const x=k+(i?1:-1)*(21+f*25),y=348-f*83+i*13;
+   for(let j=0;j<4;j++)box(x+12*cos(j*1.9),y+9*sin(j*1.9),12+f*9,12+f*9,'#d7c6e7')
+  });
+  text('...',180,162,57,white)
+ }
+ if(t>=9.76&&t<11.97)dialogue('Kat',['¡DUKIIIIII,','VERÁS!'],false);
+ if(t>=10.27){
+  const f=ease((t-10.27)/.38);
+  ctx.save();ctx.translate(k+37,514);ctx.rotate(-.6+f*.87+.08*sin(t*17));box(-5,-112*f,10,112*f,'#3aa9ff');box(-3,-113*f,5,113*f,white);box(-16,-6,32,6,gold);box(-3,0,7,17,ink);ctx.restore()
+ }
+ const lift=cap((t-7.5)*2.4)-cap((t-10.55)*1.6);
+ pet(179+sin(t*4)*7+cap((t-11.8)/1.55)*279-77*sin(PI*cap((t-11.8)/1.55)),291+sin(t*6)*9-351*lift-60*escape,56);
+ if(t>11.5)for(let i=0;i<12;i++){
+  const f=(t*2+i/12)%1;fade(1-f,()=>box(k-6-84*f,550-15*f-i%4*4,12,6,white))
+ }
+ flash(1-ease((t-2)/.19),ink)
+}
 function draw(t){
  time=t;ctx.save();ctx.imageSmoothingEnabled=false;
- if(t<6){intro();flash((t-5.77)/.23)}
+ if(t>=59)prank(t-59);
+ else if(t<6){intro();flash((t-5.77)/.23)}
  else if(t<17.55){street();flash(1-(t-6)*3);const p=ease((t-17.02)/.53);box(0,0,p*181,640,'#181138');box(W-p*181,0,p*181,640,'#181138')}
  else if(t<38){
   roof();
@@ -452,5 +571,3 @@ function draw(t){
 return draw
 }
 if(typeof module!=='undefined')module.exports=makeFilm;
-
-

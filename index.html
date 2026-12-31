@@ -22,10 +22,10 @@ progress::-webkit-progress-bar{background:transparent}progress::-webkit-progress
 <main>
 <canvas width="720" height="1280" aria-label="Kat, Crimson y Mochi reciben el año nuevo"></canvas>
 <button id="toggle" class="cover" disabled><small>31 DIC 2026</small><strong>Una última noche</strong><span>Cargando…</span></button>
-<button id="mute" hidden aria-label="Silenciar">♫</button><progress value="0" max="59" aria-label="Tiempo transcurrido"></progress>
-<audio preload="auto" src="music.mp3"></audio>
+<button id="mute" hidden aria-label="Silenciar">♫</button><progress value="0" max="76" aria-label="Tiempo transcurrido"></progress>
+<audio preload="auto" src="music.mp3?v=76"></audio>
 </main>
-<script src="film.js"></script>
+<script src="film.js?v=76"></script>
 <script>
 const $=s=>document.querySelector(s),toggle=$('#toggle'),sound=$('audio'),ctx=$('canvas').getContext('2d'),assets={};
 ctx.scale(2,2);
@@ -41,7 +41,7 @@ async function init(){
 function frame(){
  if(!playing)return;
  elapsed=unavailable?from+(performance.now()-zero)/1000:sound.currentTime;
- if(elapsed>=59||sound.ended){sound.pause();playing=false;elapsed=sound.currentTime=0;ctx.drawImage(assets.roof,0,0,360,640);$('strong').hidden=$('small').hidden=false;button('▶  Volver a ver');$('progress').value=0;return}
+ if(elapsed>=76||sound.ended){sound.pause();playing=false;elapsed=sound.currentTime=0;ctx.drawImage(assets.roof,0,0,360,640);$('strong').hidden=$('small').hidden=false;button('▶  Volver a ver');$('progress').value=0;return}
  draw(elapsed);$('progress').value=elapsed;requestAnimationFrame(frame)
 }
 function pause(){playing=false;sound.pause();button('▶  Continuar');$('strong').hidden=$('small').hidden=true}
@@ -55,4 +55,3 @@ $('#mute').onclick=()=>{sound.muted=!sound.muted;$('#mute').textContent=sound.mu
 document.onvisibilitychange=()=>{if(document.hidden&&playing)pause()};
 init().catch(()=>{button('Reintentar');toggle.disabled=false;toggle.onclick=()=>location.reload()})
 </script></html>
-
