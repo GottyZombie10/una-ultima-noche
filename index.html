@@ -1,0 +1,58 @@
+<!doctype html><html lang="es">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0729"><meta name="robots" content="noindex,nofollow"><title>Una última noche · Para Kat</title>
+<style>
+@font-face{font-family:Jersey;src:url('jersey.woff2')}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at center,#23154e,#04031a 80%);display:grid;place-items:center;height:100vh;height:100dvh;font:24px Jersey,monospace;color:#fff7dc}
+main{position:relative;aspect-ratio:9/16;width:min(100vw,56.25vh);width:min(100vw,56.25dvh);box-shadow:0 0 70px #09051c;container-type:inline-size}
+canvas{display:block;width:100%;height:100%}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;background:transparent;padding:0;border:none}
+#toggle{position:absolute;inset:0;width:100%;height:100%;font-size:6cqw}
+button:focus-visible{outline:3px solid #61f8ed;outline-offset:-4px}
+#toggle:not(.cover) span,#toggle:not(.cover) strong,#toggle:not(.cover) small{display:none}
+.cover{display:flex;flex-direction:column;align-items:center;background:linear-gradient(#0e03215c,transparent 50%,#1006331c);padding-top:17%}
+small{letter-spacing:.16em;color:#ffce95;font-size:.86em;text-shadow:0 2px #38214e}
+strong{font-weight:400;font-size:2em;text-shadow:0 4px #8b346b;line-height:1.05;margin-top:.12em}
+span{position:absolute;top:26%;padding:.47em 1.12em;background:#ffdf6d;border:3px solid #fff8b8;box-shadow:0 4px #cf5c4a,0 0 0 5px #1b123b;color:#24133b;border-radius:5px;font-size:1.15em}
+#mute{position:absolute;right:3%;bottom:3%;border-radius:6px;background:#110934ba;min-width:44px;height:44px;font-size:24px}
+progress{position:absolute;bottom:0;left:0;height:3px;width:100%;border:none;appearance:none;background:transparent}
+progress::-webkit-progress-bar{background:transparent}progress::-webkit-progress-value{background:#ffd985}
+</style>
+<main>
+<canvas width="720" height="1280" aria-label="Kat, Crimson y Mochi reciben el año nuevo"></canvas>
+<button id="toggle" class="cover" disabled><small>31 DIC 2026</small><strong>Una última noche</strong><span>Cargando…</span></button>
+<button id="mute" hidden aria-label="Silenciar">♫</button><progress value="0" max="59" aria-label="Tiempo transcurrido"></progress>
+<audio preload="auto" src="music.mp3"></audio>
+</main>
+<script src="film.js"></script>
+<script>
+const $=s=>document.querySelector(s),toggle=$('#toggle'),sound=$('audio'),ctx=$('canvas').getContext('2d'),assets={};
+ctx.scale(2,2);
+let elapsed=0,playing=false,from,zero,draw,unavailable=false;
+const button=(s)=>{$('span').textContent=s;toggle.className='cover';toggle.setAttribute('aria-label',s);$('#mute').hidden=true};
+async function init(){
+ const files={selfie:'selfie.webp',roof:'roof.webp',street:'street.webp',duo:'duo.webp',neon:'neon.webp',bunny:'bunny.webp'};
+ await Promise.all(Object.entries(files).map(async ([key,src])=>{let im=new Image();im.src=src;await im.decode();assets[key]=im}));
+ await document.fonts.load('24px Jersey');
+ draw=makeFilm(ctx,assets);
+ ctx.drawImage(assets.roof,0,0,360,640);button('▶  Ver con sonido');toggle.disabled=false
+}
+function frame(){
+ if(!playing)return;
+ elapsed=unavailable?from+(performance.now()-zero)/1000:sound.currentTime;
+ if(elapsed>=59||sound.ended){sound.pause();playing=false;elapsed=sound.currentTime=0;ctx.drawImage(assets.roof,0,0,360,640);$('strong').hidden=$('small').hidden=false;button('▶  Volver a ver');$('progress').value=0;return}
+ draw(elapsed);$('progress').value=elapsed;requestAnimationFrame(frame)
+}
+function pause(){playing=false;sound.pause();button('▶  Continuar');$('strong').hidden=$('small').hidden=true}
+toggle.onclick=async()=>{
+ if(playing){pause();return}
+ $('strong').hidden=$('small').hidden=elapsed>0;toggle.className='';toggle.setAttribute('aria-label','Pausar');playing=true;
+ try{await sound.play()}catch{unavailable=true}
+ from=elapsed;zero=performance.now();$('#mute').hidden=unavailable||!playing;frame()
+};
+$('#mute').onclick=()=>{sound.muted=!sound.muted;$('#mute').textContent=sound.muted?'×':'♫';$('#mute').setAttribute('aria-label',sound.muted?'Activar sonido':'Silenciar')};
+document.onvisibilitychange=()=>{if(document.hidden&&playing)pause()};
+init().catch(()=>{button('Reintentar');toggle.disabled=false;toggle.onclick=()=>location.reload()})
+</script></html>
+
