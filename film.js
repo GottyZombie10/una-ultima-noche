@@ -561,7 +561,7 @@ function draw(t){
    for(const [x,y,r,a] of specks)if(y<166)fade(.5+.5*sin(a+time*3),()=>twinkle(x,y,r*2,gold));
    if(t<47)fade(ease((t-43.35)*4)*ease((47-t)*3),()=>message(['Gracias por hacer más','divertido mi 2026.'],70,32));
    else if(t<51.55)fade(ease((t-47)*4)*ease((51.55-t)*4),()=>message(['Ojalá te pasen cosas bonitas.','Quiero seguir disfrutando','contigo.'],52,28));
-   else fade(ease((t-51.55)*4),()=>{text('Te quiero, Kat.',180,57,37,gold);text('rarw',160,94,28,white);dino(208,93);text('— Crimson',180,130,23,white)})
+   else fade(ease((t-51.55)*4),()=>{text('Se te quiere, Kat',160,73,35,gold,ink,257);dino(302,73);text('— Crimson',180,116,25,white)})
   }
  }
  else{
