@@ -548,8 +548,8 @@ function draw(t){
    ctx.save();ctx.translate(180,315+390*(1-p));ctx.rotate(-.035);
    box(-163,-124,326,263,'#090521');box(-163,-128,326,260,'#fff5e4');
    ctx.imageSmoothingEnabled=true;ctx.drawImage(images.encuentro,-155,-120,310,174.375);
-   text('Donde conocí a mi',0,77,25,ink,null,300);
-   text('corazón de melón',0,106,30,'#ac3656',null,300);
+   text('Donde conocí a la',0,77,25,ink,null,300);
+   text('reina del lag',0,106,30,'#ac3656',null,300);
    ctx.restore();
   }else if(t<43.35){
    fade(.65,fireworks);fade(.61,()=>streamers(t-37.1));band(0,190);
