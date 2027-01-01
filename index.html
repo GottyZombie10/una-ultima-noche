@@ -25,14 +25,14 @@ progress::-webkit-progress-bar{background:transparent}progress::-webkit-progress
 <button id="mute" hidden aria-label="Silenciar">♫</button><progress value="0" max="76" aria-label="Tiempo transcurrido"></progress>
 <audio preload="auto" src="music.mp3?v=76"></audio>
 </main>
-<script src="film.js?v=76"></script>
+<script src="film.js?v=melon1"></script>
 <script>
 const $=s=>document.querySelector(s),toggle=$('#toggle'),sound=$('audio'),ctx=$('canvas').getContext('2d'),assets={};
 ctx.scale(2,2);
 let elapsed=0,playing=false,from,zero,draw,unavailable=false;
 const button=(s)=>{$('span').textContent=s;toggle.className='cover';toggle.setAttribute('aria-label',s);$('#mute').hidden=true};
 async function init(){
- const files={selfie:'selfie.webp',roof:'roof.webp',street:'street.webp',duo:'duo.webp',neon:'neon.webp',bunny:'bunny.webp'};
+ const files={encuentro:'encuentro.webp',selfie:'selfie.webp',roof:'roof.webp',street:'street.webp',duo:'duo.webp',neon:'neon.webp',bunny:'bunny.webp'};
  await Promise.all(Object.entries(files).map(async ([key,src])=>{let im=new Image();im.src=src;await im.decode();assets[key]=im}));
  await document.fonts.load('24px Jersey');
  draw=makeFilm(ctx,assets);
